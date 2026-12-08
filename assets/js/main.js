@@ -183,3 +183,57 @@
 			});
 
 })(jQuery);
+
+// Videos when a page is opened straight from a file.
+// YouTube refuses to play inside pages loaded from disk (file://) and shows
+// "Video player configuration error". In that one case, swap each embedded
+// player for the video's thumbnail linked to YouTube. Pages served by a web
+// server (the published site, or http://localhost) are left untouched.
+(function() {
+
+	if (window.location.protocol !== 'file:')
+		return;
+
+	var frames = document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]');
+
+	Array.prototype.forEach.call(frames, function(frame) {
+
+		var id = (frame.getAttribute('src').split('/embed/')[1] || '').split(/[?&#]/)[0];
+
+		if (!id)
+			return;
+
+		var link = document.createElement('a'),
+			img = document.createElement('img'),
+			note = document.createElement('span'),
+			width = parseInt(frame.getAttribute('width'), 10);
+
+		link.className = 'video-fallback';
+		link.href = 'https://www.youtube.com/watch?v=' + id;
+		link.target = '_blank';
+		link.rel = 'noopener';
+		link.title = 'Play on YouTube';
+
+		if (width)
+			link.style.maxWidth = width + 'px';
+
+		img.alt = 'Video preview';
+		img.onload = function() {
+
+			// A missing large thumbnail comes back as a tiny placeholder: use the standard one.
+				if (img.naturalWidth <= 120 && img.src.indexOf('hqdefault') == -1)
+					img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+
+		};
+		img.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+
+		note.className = 'video-fallback-note';
+		note.textContent = 'This page was opened from a file, so the video opens on YouTube. On the published site it plays right here.';
+
+		link.appendChild(img);
+		frame.parentNode.replaceChild(link, frame);
+		link.parentNode.insertBefore(note, link.nextSibling);
+
+	});
+
+})();

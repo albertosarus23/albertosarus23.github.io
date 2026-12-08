@@ -1,0 +1,183 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Trashbot Across Neighborhoods | Ruixiang "Albert" Han</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="icon" href="favicon.ico" sizes="32x32" />
+		<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+		<meta name="description" content="A trash barrel robot deployed in public spaces across New York City to study how neighborhoods shape the way people guide a robot." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="inner">
+
+							<!-- Logo -->
+								<a href="index.html" class="logo back icon solid fa-arrow-left" title="Back to home page">
+									<span class="title">Ruixiang &ldquo;Albert&rdquo; Han</span>
+								</a>
+
+							<!-- Nav -->
+								<nav>
+									<ul>
+										<li><a href="#menu">Menu</a></li>
+									</ul>
+								</nav>
+
+						</div>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<h2>Menu</h2>
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li><a href="submission.html">Publications</a></li>
+							<li><a href="https://drive.google.com/file/d/1DtfhSe9a2dpLju3iK5bD6riWlzdh2ue0/view?usp=sharing">CV</a></li>
+							<li><a href="https://scholar.google.com/citations?user=yHZ9M-AAAAAJ&amp;hl=en">Google Scholar</a></li>
+							<li><a href="https://www.linkedin.com/in/ruixiang-han-0b23a01a9/">LinkedIn</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<header class="project-header">
+								<h1>Trashbot Across Neighborhoods</h1>
+								<p class="subtitle">How people guide a trash barrel robot in public space</p>
+								<p class="meta"><span class="tag">Ongoing</span><span>Field study in New York City</span></p>
+							</header>
+
+							<figure class="figure">
+								<span class="image main"><img src="images/trashbot_teaser.jpg" alt="A blue recycling barrel on a motorized base beside a park path, with people sitting under trees in the background" /></span>
+								<figcaption>Fig 1. Trashbot waiting beside a park path during a deployment.</figcaption>
+							</figure>
+
+							<ul class="actions">
+								<li><a href="https://github.com/IRL-CT/Summer25_Trashbot" class="button icon brands fa-github">Build guide and code</a></li>
+							</ul>
+
+							<h3>Overview</h3>
+							<p>What do you do when a trash can rolls up to you in the park? Trashbot is an ordinary recycling barrel mounted on a motorized base. We bring it to public spaces across New York City and watch what people do: who waves it over, who shoos it away, and how they tell it where to go.</p>
+							<p>The robot looks autonomous, but a hidden operator standing nearby drives it. This research method is called Wizard of Oz. It lets us study how people naturally behave around a robot before the autonomy is built, so that what we learn can guide how the robot should be designed.</p>
+
+							<figure class="figure narrow">
+								<video autoplay loop muted playsinline preload="metadata" poster="images/trashbot_field_poster.jpg" width="480" height="270" aria-label="Trashbot driving around a plaza under a large bridge while people sit and walk nearby">
+									<source src="images/trashbot_field.mp4" type="video/mp4" />
+								</video>
+								<figcaption>Fig 2. Trashbot roaming the plaza under the bridge in Astoria Park, Queens. Its only job is to receive trash from people passing by.</figcaption>
+							</figure>
+
+							<h3>Research question</h3>
+							<p>Does the neighborhood change how people guide a robot? We ask how the layout of a place and its community norms shape the way people direct the robot, and what they expect the robot to do in return.</p>
+							<div class="table-wrapper">
+								<table class="spec">
+									<tbody>
+										<tr>
+											<td>Platform</td>
+											<td>Trash barrel robot</td>
+										</tr>
+										<tr>
+											<td>Channel</td>
+											<td>Whatever bystanders bring: speech, gesture, body language, gaze</td>
+										</tr>
+										<tr>
+											<td>Task</td>
+											<td>Receive trash from passersby in public space</td>
+										</tr>
+										<tr>
+											<td>Control</td>
+											<td>Wizard of Oz: a hidden operator drives the robot from nearby</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h3>How the robot is built</h3>
+							<div class="row">
+								<div class="col-5 col-12-medium">
+									<figure class="figure">
+										<video autoplay loop muted playsinline preload="metadata" poster="images/trashbot_build_poster.jpg" width="960" height="566" aria-label="3D animation of the Trashbot parts coming together: camera, barrel, computer, dolly, and hoverboard">
+											<source src="images/trashbot_build.mp4" type="video/mp4" />
+										</video>
+										<figcaption>Fig 3. The parts of Trashbot, from the 360&deg; camera on top to the hoverboard at the bottom.</figcaption>
+									</figure>
+								</div>
+								<div class="col-7 col-12-medium">
+									<p>Trashbot is built from parts you can buy or salvage. From top to bottom:</p>
+									<ul>
+										<li><strong>360&deg; camera.</strong> Clipped to the rim, it records every encounter from the robot's point of view.</li>
+										<li><strong>Trash barrel.</strong> A standard recycling bin, so people see a trash can first and a robot second.</li>
+										<li><strong>Raspberry Pi 4.</strong> The on-board computer, running Ubuntu 22.04 and ROS 2 Humble.</li>
+										<li><strong>ODrive v3.6 motor controller.</strong> It reads the hall sensors in the wheels. Small capacitor boards on the sensor lines filter out electrical noise.</li>
+										<li><strong>Dolly.</strong> A regular trash can dolly. Its caster wheels keep the barrel stable, and a laser-cut plate inside holds the electronics.</li>
+										<li><strong>Hoverboard.</strong> Taken apart and reused. Its two hub motors drive the robot.</li>
+									</ul>
+								</div>
+							</div>
+							<p>The operator steers with a Bluetooth game controller. Joystick input is published as ROS 2 velocity commands on the <code>/cmd_vel</code> topic, then converted into left and right wheel speeds with differential-drive kinematics. As a safety measure, the robot only moves while a button on the controller is held down.</p>
+							<p>The full parts list, build guide, and code are open source on <a href="https://github.com/IRL-CT/Summer25_Trashbot">GitHub</a>.</p>
+
+							<h3>Where we went</h3>
+							<p>We took Trashbot to parks, plazas, and sidewalks in all five boroughs of New York City: Staten Island, Brooklyn, Manhattan, Queens, and the Bronx. The sites include Tappen Park in Staten Island, Astoria Park in Queens, and Little Italy in the Bronx. They differ in how open they are, how crowded they get, and how people use them.</p>
+
+							<figure class="figure">
+								<video autoplay loop muted playsinline preload="metadata" poster="images/trashbot_map_poster.jpg" width="954" height="554" aria-label="Animated map of New York City showing Trashbot visiting Staten Island, Brooklyn, Manhattan, Queens, and the Bronx, with a photo from each site">
+									<source src="images/trashbot_map.mp4" type="video/mp4" />
+								</video>
+								<figcaption>Fig 4. Trashbot's stops across the five boroughs, with a photo from each site.</figcaption>
+							</figure>
+
+							<hr />
+							<p class="credit">Trashbot is a project of the <a href="https://irl.tech.cornell.edu/">Interaction Research Lab</a> at Cornell Tech, advised by <a href="https://tech.cornell.edu/people/wendy-ju/">Wendy Ju</a>. The robot design builds on earlier work from the lab: Barry Brown, Fanjun Bu, Ilan Mandel, and Wendy Ju. 2024. <em>Trash in Motion: Emergent Interactions with Robotic Trashcans.</em> CHI '24.</p>
+						</div>
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<section>
+								<h2>Follow</h2>
+								<ul class="icons">
+									<li><a href="https://twitter.com/Albert_Han23" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="https://github.com/albertosarus23" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.linkedin.com/in/ruixiang-han-0b23a01a9/" class="icon brands style2 fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+									<li><a href="mailto:rh652@cornell.edu" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
+								</ul>
+							</section>
+							<ul class="copyright">
+								<li>&copy; Ruixiang Han. All rights reserved</li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script>
+				// If the browser blocks autoplay (e.g. low-power mode), show play controls instead.
+				document.querySelectorAll('video[autoplay]').forEach(function (v) {
+					var p = v.play();
+					if (p && p.catch) p.catch(function () { v.controls = true; });
+				});
+			</script>
+
+	</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Desktop Robot | Ruixiang "Albert" Han</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="icon" href="favicon.ico" sizes="32x32" />
+		<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+		<meta name="description" content="A small tabletop robot for studying how people guide a robot's movement using voice alone." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="inner">
+
+							<!-- Logo -->
+								<a href="index.html" class="logo back icon solid fa-arrow-left" title="Back to home page">
+									<span class="title">Ruixiang &ldquo;Albert&rdquo; Han</span>
+								</a>
+
+							<!-- Nav -->
+								<nav>
+									<ul>
+										<li><a href="#menu">Menu</a></li>
+									</ul>
+								</nav>
+
+						</div>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<h2>Menu</h2>
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li><a href="submission.html">Publications</a></li>
+							<li><a href="https://drive.google.com/file/d/1DtfhSe9a2dpLju3iK5bD6riWlzdh2ue0/view?usp=sharing">CV</a></li>
+							<li><a href="https://scholar.google.com/citations?user=yHZ9M-AAAAAJ&amp;hl=en">Google Scholar</a></li>
+							<li><a href="https://www.linkedin.com/in/ruixiang-han-0b23a01a9/">LinkedIn</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<header class="project-header">
+								<h1>Desktop Robot</h1>
+								<p class="subtitle">Guiding a tabletop robot with voice alone</p>
+								<p class="meta"><span class="tag">Ongoing</span><span>Lab study</span></p>
+							</header>
+
+							<figure class="figure">
+								<span class="image main"><img src="images/desktop_robot_teaser.jpg" alt="A small round two-wheeled robot made of stacked plates, with a circular microphone board on top, sitting on a tabletop" /></span>
+								<figcaption>Fig 1. The desktop robot: a two-wheeled tabletop robot, about 14 cm across, with a microphone array on top.</figcaption>
+							</figure>
+
+							<ul class="actions">
+								<li><a href="https://github.com/IRL-CT/desktoprobo" class="button icon brands fa-github">Code on GitHub</a></li>
+							</ul>
+
+							<h3>Overview</h3>
+							<p>Tell a robot to &ldquo;move forward a little bit.&rdquo; How far is a little bit? This project studies how people guide a robot's movement when speech is the only channel, and what the robot needs to say back to keep the interaction going.</p>
+							<p>The robot is simple on purpose. It is a small wheeled robot that cannot see: it has microphones and a speaker, but no camera. People have nothing to read except how it moves in response to what they say.</p>
+							<div class="table-wrapper">
+								<table class="spec">
+									<tbody>
+										<tr>
+											<td>Platform</td>
+											<td>Wheeled, tabletop-scale robot</td>
+										</tr>
+										<tr>
+											<td>Channel</td>
+											<td>Spoken language only</td>
+										</tr>
+										<tr>
+											<td>Tasks</td>
+											<td>1. Guide the robot across a tabletop populated with objects, toward the participant.<br />2. Guide the robot to trace a target path on the tabletop: straight lines, a zig-zag, or a complex route.</td>
+										</tr>
+										<tr>
+											<td>Control</td>
+											<td>Wizard of Oz: a hidden operator interprets the spoken commands and drives the robot</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h3>Technical details</h3>
+							<figure class="figure">
+								<div class="photo-grid">
+									<div><img src="images/desktop_robot_cad.jpg" alt="CAD model of the robot chassis on a computer screen" /><span>a</span></div>
+									<div><img src="images/desktop_robot_sketch.jpg" alt="CAD sketch of a chassis plate with dimensions" /><span>b</span></div>
+									<div><img src="images/desktop_robot_base.jpg" alt="Underside of the robot showing two drive wheels and two ball casters" /><span>c</span></div>
+									<div><img src="images/desktop_robot_pi.jpg" alt="Raspberry Pi 5 board with a cooling fan and wiring" /><span>d</span></div>
+								</div>
+								<figcaption>Fig 2. Building the robot. (a) CAD model of the chassis. (b) Dimensioned sketch for the chassis plates. (c) Underside, with two drive wheels and two ball casters. (d) The Raspberry Pi 5 that runs the robot.</figcaption>
+							</figure>
+							<div class="table-wrapper">
+								<table class="spec">
+									<tbody>
+										<tr>
+											<td>Drive</td>
+											<td>2 &times; Dynamixel XL330 motors, differential drive</td>
+										</tr>
+										<tr>
+											<td>Compute</td>
+											<td>Raspberry Pi 5, ROS 2 Jazzy</td>
+										</tr>
+										<tr>
+											<td>Audio</td>
+											<td>ReSpeaker 4-mic array, speaker</td>
+										</tr>
+										<tr>
+											<td>Size</td>
+											<td>About 14 cm across, with 4.6 cm wheels</td>
+										</tr>
+										<tr>
+											<td>Speed</td>
+											<td>Capped at 0.15 m/s</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<p>The body is a stack of plates on standoffs: the drive wheels at the bottom, the Raspberry Pi in the middle, and the microphone array on top. It is built on the open-source <a href="https://github.com/imandel/tiltybot">TiltyBot</a> platform.</p>
+
+							<hr />
+							<p class="credit">With Angelique Taylor and Sophie Bai, advised by <a href="https://tech.cornell.edu/people/wendy-ju/">Wendy Ju</a>, at the <a href="https://irl.tech.cornell.edu/">Interaction Research Lab</a>, Cornell Tech. Desktop Robot is the first study in a dissertation on two-way understanding of physical guidance in human-robot interaction. The second is <a href="Trashbot.html">Trashbot Across Neighborhoods</a>.</p>
+						</div>
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<section>
+								<h2>Follow</h2>
+								<ul class="icons">
+									<li><a href="https://twitter.com/Albert_Han23" class="icon brands style2 fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="https://github.com/albertosarus23" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.linkedin.com/in/ruixiang-han-0b23a01a9/" class="icon brands style2 fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+									<li><a href="mailto:rh652@cornell.edu" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
+								</ul>
+							</section>
+							<ul class="copyright">
+								<li>&copy; Ruixiang Han. All rights reserved</li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
